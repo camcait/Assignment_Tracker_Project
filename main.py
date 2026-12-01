@@ -128,6 +128,8 @@ are located for the user to click.
 
 
 # ROUTE 2: Add assignment page
+
+# ROUTE 2: Add assignment page
 @route
 def add_assignment(state: State) -> Page:
     ''' This function takes in user input to create a list
@@ -138,8 +140,6 @@ state: State
 
 Return:
 A page
-
-
 '''
     state.page_title = "Add a New Assignment"
 
@@ -148,7 +148,24 @@ A page
         state.message,
         "\n",
 
-        "Enter the name of your assignment:",
+        Header("How to Save an Assignment"),
+        "Follow these steps to add a new assignment to your tracker:",
+        "\n",
+        "1. Enter the name of your homework, project, or assignment.",
+        "\n",
+        "2. Select the subject that the assignment belongs to.",
+        "\n",
+        "3. Check the completed box ONLY if you have already finished the assignment.",
+        "\n",
+        "4. Click the Save Assignment button when you are finished.",
+        "\n",
+        "5. Your assignment will automatically be added to your All Assignments list.",
+        "\n",
+        "\n",
+
+        Header("Enter Assignment Information"),
+
+        "Assignment Name:",
         TextBox("new_assignment", state.new_assignment),
         "\n",
 
@@ -163,10 +180,11 @@ A page
         CheckBox("already_completed", False),
         "\n",
 
+        "When all information is entered, click below to save your assignment!",
+        "\n",
         Button("Save Assignment", "save_assignment"),
         *navigation()
     ])
-
 
 # ROUTE 3: Save assignment
 @route
@@ -280,4 +298,3 @@ start_server(State(
     show_completed=False,
     message=""
 ))
-
